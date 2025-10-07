@@ -286,7 +286,7 @@ main(
      */
     flags = 0;
 try_sql_prepare:
-    rc = sqlite3_prepare_v2(dbconn, "INSERT INTO rng (seed, int_value, frac_value, timestamp) VALUES (?, ?, ?, unixepoch())", -1, &insert_stmt, NULL);
+    rc = sqlite3_prepare_v2(dbconn, "INSERT INTO rng (seed, int_value, frac_value, timestamp) VALUES (?, ?, ?, CAST(strftime('%s', 'now') AS INT))", -1, &insert_stmt, NULL);
     tmp_s = "preparing INSERT query";
     if ( rc != SQLITE_OK) {
         if ( (flags == 0) && (rc == SQLITE_ERROR) ) {
