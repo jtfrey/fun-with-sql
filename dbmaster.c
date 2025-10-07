@@ -12,6 +12,7 @@
 #include <string.h>
 #include <limits.h>
 #include <math.h>
+#include <unistd.h>
 #include <errno.h>
 
 #include <sqlite3.h>
@@ -19,7 +20,6 @@
 #ifdef HAVE_GETOPT_LONG_GETOPT_H
 #   include <getopt.h>
 #elif HAVE_GETOPT_LONG_UNISTD_H
-#   include <unistd.h>
 #else
 #   error No header containing getopt_long() present
 #endif
